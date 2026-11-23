@@ -218,7 +218,7 @@ CardDraw(
     reading_position_id FK,
     card_id FK,
     deck_id FK,
-    orientation,
+    orientation NULL,
     interpretation_notes NULL,
     draw_order
 )
@@ -230,7 +230,7 @@ CardDraw(
 - Stores actual card occurrences.
 - Every CardDraw is associated with exactly one Deck.
 - A ReadingPosition may contain multiple CardDraw records.
-- `orientation` belongs to CardDraw because upright and reversed cards represent different draw events.
+- `orientation` belongs to CardDraw because upright and reversed cards represent different draw events when orientation is recorded.
 - `draw_order` supports multiple cards within the same position.
 - `deck_id` supports multi-deck readings by associating each card occurrence with a deck source.
 - Context is obtained through relationships rather than duplication.
@@ -354,7 +354,7 @@ ReadingDeck(
 ### Business Rule
 
 - A reading may use one or more decks.
-- A deck may appear in zero to many readings.
+- A deck may appear in zero or many readings.
 
 ### Example
 
@@ -454,7 +454,7 @@ card_number
 
 which are sufficient for the project's required operations.
 
-Future analytical reporting could introduce a derived card category through a database view rather than storing an additional attribute.
+However, to support additional analytical reporting without introducing redundant storage, a derived card category view is implemented in PostgreSQL.
 
 Example derived categories:
 
@@ -464,7 +464,7 @@ Minor Numbered
 Court
 ```
 
-Example logic:
+Classification logic:
 
 ```text
 IF arcana_type = 'Major'
@@ -477,13 +477,13 @@ ELSE
     Court
 ```
 
-This approach would support additional frequency analysis while avoiding redundant storage of derived classification data.
-
-Example questions:
+The derived view supports analytical questions such as:
 
 - How frequently do Major Arcana appear?
 - How frequently do Court Cards appear?
 - How frequently do Numbered Minor Arcana appear?
+
+Future versions may expand the classification system to support additional deck types such as Oracle decks.
 
 ### Multi-Deck Validation
 
