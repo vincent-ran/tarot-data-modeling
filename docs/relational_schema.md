@@ -433,3 +433,50 @@ This separation allows the system to support:
 - Frequency analysis across readings
 
 while avoiding unnecessary duplication of contextual information.
+
+## Future Enhancement Ideas
+
+### Derived Card Categories
+
+The current model stores:
+
+```text
+arcana_type
+suit
+card_number
+```
+
+which are sufficient for the project's required operations.
+
+Future analytical reporting could introduce a derived card category through a database view rather than storing an additional attribute.
+
+Example derived categories:
+
+```text
+Major
+Minor Numbered
+Court
+```
+
+Example logic:
+
+```text
+IF arcana_type = 'Major'
+    THEN Major
+
+ELSE IF card_number BETWEEN 1 AND 10
+    THEN Minor Numbered
+
+ELSE
+    Court
+```
+
+This approach would support additional frequency analysis while avoiding redundant storage of derived classification data.
+
+Example questions:
+
+```
+- How frequently do Major Arcana appear?
+- How frequently do Court Cards appear?
+- How frequently do Numbered Minor Arcana appear?
+```
