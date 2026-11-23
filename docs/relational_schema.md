@@ -217,6 +217,7 @@ CardDraw(
     draw_id PK,
     reading_position_id FK,
     card_id FK,
+    deck_id FK,
     orientation,
     interpretation_notes NULL,
     draw_order
@@ -227,9 +228,11 @@ CardDraw(
 
 - Represents the lowest-level event in the model.
 - Stores actual card occurrences.
+- Every CardDraw is associated with exactly one Deck.
 - A ReadingPosition may contain multiple CardDraw records.
 - `orientation` belongs to CardDraw because upright and reversed cards represent different draw events.
 - `draw_order` supports multiple cards within the same position.
+- `deck_id` supports multi-deck readings by associating each card occurrence with a deck source.
 - Context is obtained through relationships rather than duplication.
 
 ### Example
@@ -351,7 +354,7 @@ ReadingDeck(
 ### Business Rule
 
 - A reading may use one or more decks.
-- A deck may appear in many readings.
+- A deck may appear in zero to many readings.
 
 ### Example
 
@@ -387,6 +390,9 @@ CardDraw.reading_position_id
 
 CardDraw.card_id
     → Card.card_id
+
+CardDraw.deck_id
+    → Deck.deck_id
 
 ReadingDeck.reading_id
     → Reading.reading_id
@@ -475,8 +481,12 @@ This approach would support additional frequency analysis while avoiding redunda
 
 Example questions:
 
-```
 - How frequently do Major Arcana appear?
 - How frequently do Court Cards appear?
 - How frequently do Numbered Minor Arcana appear?
-```
+
+### Multi-Deck Validation
+
+Future implementations may enforce that CardDraw.deck_id references a deck that is associated with the Reading through ReadingDeck.
+ 
+This constraint is not enforced in the current model because it falls outside the scope of the project.
