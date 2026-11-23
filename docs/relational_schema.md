@@ -78,7 +78,7 @@ SpreadPosition(
     spread_id FK,
     position_name,
     position_order,
-    position_question NULL
+    default_question NULL
 )
 ```
 
@@ -310,7 +310,7 @@ spread_name
 
 position_name
 
-position_question
+default_question
 
 custom_question
 ```
