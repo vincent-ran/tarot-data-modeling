@@ -248,6 +248,9 @@ ON reading_position(reading_id);
 CREATE INDEX idx_reading_deck_deck
 ON reading_deck(deck_id);
 
+CREATE INDEX idx_reading_deck_reading
+ON reading_deck(reading_id);
+
 -- ==========================================
 -- DERIVED CARD CATEGORY VIEW
 -- ==========================================

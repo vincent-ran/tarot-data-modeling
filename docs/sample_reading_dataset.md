@@ -19,7 +19,7 @@ Deck:
 Fantasy Tarot B
 
 Spread:
-Past, Present, Future
+Three Card Spread
 ```
 
 ## Position 1 (Past)
@@ -568,7 +568,7 @@ Fantasy Tarot C
 Fantasy Tarot B
 
 Spread:
-Past, Present, Future
+Three Card Spread
 ```
 
 ## Position 1 (Past)
