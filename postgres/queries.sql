@@ -1,4 +1,4 @@
--- Query 1: Retrieve a complete reading
+-- Query 1: Retrieve a complete reading record
 
 SELECT
     r.reading_id,
@@ -27,7 +27,7 @@ WHERE r.reading_id = 7
 ORDER BY rp.position_order, cd.draw_order;
 
 
--- Query 2: Retrieve readings exhibiting non-standard structures, such as custom questions or multiple cards in a position.
+-- Query 2: Retrieve readings containing non-standard structures (e.g., custom questions or multiple cards in a position)
 
 SELECT DISTINCT
     r.reading_id,
@@ -46,7 +46,7 @@ WHERE r.spread_id IS NULL
       )
 ORDER BY r.reading_date;
 
--- Query 3: Find count of all occurrences of a specified card
+-- Query 3: Count all occurrences of a specified card
 
 SELECT
     c.card_name,
@@ -62,7 +62,7 @@ WHERE c.card_name = 'Wheel of Fortune'
 GROUP BY c.card_name
 ORDER BY draw_count DESC, c.card_name;
 
--- Query 4: Find count of all reversed occurrences of a specified card
+-- Query 4: Count all reversed occurrences of a specified card
 
 SELECT
     c.card_name,
@@ -80,7 +80,7 @@ WHERE c.card_name = 'Two of Wands'
 GROUP BY c.card_name, cd.orientation
 ORDER BY draw_count DESC, c.card_name;
 
--- Query 5: Find the most frequently drawn cards within a date range
+-- Query 5: Identify the most frequently drawn card within a specified date range
 
 SELECT
     c.card_name,
