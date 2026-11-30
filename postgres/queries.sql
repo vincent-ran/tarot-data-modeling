@@ -27,8 +27,7 @@ WHERE r.reading_id = 7
 ORDER BY rp.position_order, cd.draw_order;
 
 
--- Query 2: Retrieve a reading containing custom questions or multiple cards in a position.
--- FIX BASED ON HOW QUERY 1 IS CONSTRUCTED: QUERY 2 SHOULD RETURN 1 READING.
+-- Query 2: Retrieve readings exhibiting non-standard structures, such as custom questions or multiple cards in a position.
 
 SELECT DISTINCT
     r.reading_id,
