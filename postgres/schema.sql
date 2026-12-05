@@ -221,37 +221,6 @@ CREATE TABLE card_draw (
 );
 
 -- ==========================================
--- INDEXES
--- ==========================================
-
-CREATE INDEX idx_reading_date
-ON reading(reading_date);
-
-CREATE INDEX idx_card_name
-ON card(card_name);
-
-CREATE INDEX idx_card_draw_card
-ON card_draw(card_id);
-
-CREATE INDEX idx_card_draw_reading_position
-ON card_draw(reading_position_id);
-
-CREATE INDEX idx_card_draw_orientation
-ON card_draw(orientation);
-
-CREATE INDEX idx_card_draw_deck
-ON card_draw(deck_id);
-
-CREATE INDEX idx_reading_position_reading
-ON reading_position(reading_id);
-
-CREATE INDEX idx_reading_deck_deck
-ON reading_deck(deck_id);
-
-CREATE INDEX idx_reading_deck_reading
-ON reading_deck(reading_id);
-
--- ==========================================
 -- DERIVED CARD CATEGORY VIEW
 -- ==========================================
 
