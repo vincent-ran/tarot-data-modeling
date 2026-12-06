@@ -1,4 +1,5 @@
 from pymongo import MongoClient
+from pprint import pprint
 from dotenv import load_dotenv
 import psycopg
 import os
@@ -123,7 +124,7 @@ while True:
             )
 
         print("\nResults:\n")
-        print(result)
+        pprint(result)
 
     # ------------------------------------------
     # Option 2
@@ -146,7 +147,7 @@ while True:
         print("\nResults:\n")
 
         for row in results:
-            print(row)
+            pprint(row)
 
     # ------------------------------------------
     # Option 3
@@ -173,7 +174,7 @@ while True:
             )
 
         print("\nResult:\n")
-        print(result)
+        pprint(result)
 
     # ------------------------------------------
     # Option 4
@@ -200,7 +201,7 @@ while True:
             )
 
         print("\nResult:\n")
-        print(result)
+        pprint(result)
 
     # ------------------------------------------
     # Option 5
@@ -233,7 +234,7 @@ while True:
             )
 
         print("\nResult:\n")
-        print(result)
+        pprint(result)
 
     # ------------------------------------------
     # Option 6
