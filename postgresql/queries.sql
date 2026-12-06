@@ -46,6 +46,7 @@ WHERE r.spread_id IS NULL
       )
 ORDER BY r.reading_date;
 
+
 -- Query 3: Count all occurrences of a specified card
 
 SELECT
@@ -61,6 +62,7 @@ JOIN reading r
 WHERE c.card_name = 'Wheel of Fortune'
 GROUP BY c.card_name
 ORDER BY draw_count DESC, c.card_name;
+
 
 -- Query 4: Count all reversed occurrences of a specified card
 
@@ -79,6 +81,7 @@ WHERE c.card_name = 'Two of Wands'
   AND cd.orientation = 'Reversed'
 GROUP BY c.card_name, cd.orientation
 ORDER BY draw_count DESC, c.card_name;
+
 
 -- Query 5: Identify the most frequently drawn card within a specified date range
 
