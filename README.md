@@ -74,6 +74,7 @@ tarot-data-modeling/
 │   └── mg_setup.py
 │
 ├── docs/
+│   ├── document_schema.md
 │   ├── relational_schema.md
 │   └── sample_reading_dataset.md
 │
@@ -209,6 +210,7 @@ Both implementations execute equivalent operations against their respective data
 
 Additional project documentation is available in the `docs/` directory:
 
+- `document_schema.md` – MongoDB document structure, embedded data, and modeling decisions.
 - `relational_schema.md` – Relational schema design, relationships, constraints, and modeling decisions.
 - `sample_reading_dataset.md` – Sample dataset used for the project.
 
