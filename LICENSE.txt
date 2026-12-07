@@ -1,0 +1,11 @@
+Copyright (c) 2026 vincent-ran
+
+All rights reserved.
+
+This repository is publicly available for viewing and forking through GitHub, subject to GitHub's Terms of Service.
+
+Unless explicitly authorized in writing by the copyright holder, no permission is granted to reproduce, redistribute, modify, sublicense, commercially exploit, or otherwise use any part of this software, source code, or documentation outside the permissions granted by GitHub's Terms of Service or applicable law.
+
+All intellectual property rights remain with the copyright holder.
+
+Unauthorized use is prohibited.
