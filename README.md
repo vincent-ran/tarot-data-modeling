@@ -238,3 +238,13 @@ Potential extensions include:
 - Derived card categories and analytical queries.
 - Additional validation for relationships between readings and decks.
 - Exploring a hybrid architecture using PostgreSQL and MongoDB together.
+
+## License
+
+Copyright © 2026 vincent-ran. All rights reserved.
+
+This repository is publicly available for viewing and forking through GitHub, subject to GitHub's Terms of Service.
+
+No permission is granted to reproduce, redistribute, modify, sublicense, or commercially exploit this project's source code or documentation without prior written permission from the copyright holder, except as granted by GitHub's Terms of Service or applicable law.
+
+See LICENSE for the full license terms.
