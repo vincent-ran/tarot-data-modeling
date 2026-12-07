@@ -78,11 +78,13 @@ tarot-data-modeling/
 │   ├── relational_schema.md
 │   └── sample_reading_dataset.md
 │
-├── requirements.txt
-├── README.md
-├── cli.py
+├── .env.example
 ├── .gitignore
-└── .env.example
+├── LICENSE.txt
+├── README.md
+├── SECURITY.md
+├── cli.py
+└── requirements.txt
 ```
 
 ## Installation and Setup
