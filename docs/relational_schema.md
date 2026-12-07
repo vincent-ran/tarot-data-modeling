@@ -4,7 +4,7 @@
 
 Represents an individual tarot reading event.
 
-```text
+```sql
 Reading(
     reading_id PK,
     reading_date,
@@ -43,7 +43,7 @@ This design allows both structured and ad-hoc readings to be represented without
 
 Spread represents a reusable reading structure or template.
 
-```text
+```sql
 Spread(
     spread_id PK,
     spread_name,
@@ -72,7 +72,7 @@ Seven-Card Horseshoe
 
 Represents a position defined by a spread template.
 
-```text
+```sql
 SpreadPosition(
     spread_position_id PK,
     spread_id FK,
@@ -112,7 +112,7 @@ These positions belong to the template rather than to a specific reading.
 
 Represents an actual position instance within a specific reading.
 
-```text
+```sql
 ReadingPosition(
     reading_position_id PK,
     reading_id FK,
@@ -129,10 +129,12 @@ ReadingPosition(
 - Supports both spread-based positions and ad-hoc/custom positions.
     - `spread_position_id` is nullable to support custom positions that are not derived from a predefined spread.
     - `custom_question` supports ad-hoc readings and personalized questions.
+    - `position_order` determines the sequence of positions within an individual reading.
+- Historical position labels are obtained through the referenced SpreadPosition rather than stored independently within ReadingPosition. As a result, changes to a reusable spread template may affect how historical position names are displayed.
 
 ### Example: Template-Based Position
 
-```text
+```sql
 spread_position_id = 1
 custom_question = NULL
 ```
@@ -147,7 +149,7 @@ obtained through the referenced SpreadPosition.
 
 ### Example: Custom Position
 
-```text
+```sql
 spread_position_id = NULL
 
 custom_question =
@@ -181,7 +183,7 @@ The model supports both predefined and custom positions within the same reading.
 
 Card represents a tarot card that may appear in one or more readings.
 
-```text
+```sql
 Card(
     card_id PK,
     card_name,
@@ -199,7 +201,7 @@ Card(
 
 ### Example
 
-```text
+```sql
 The Fool
 
 arcana_type = Major
@@ -212,7 +214,7 @@ suit = NULL
 
 Represents an individual card-draw event.
 
-```text
+```sql
 CardDraw(
     draw_id PK,
     reading_position_id FK,
@@ -232,8 +234,9 @@ CardDraw(
 - A ReadingPosition may contain multiple CardDraw records.
 - `orientation` belongs to CardDraw because upright and reversed cards represent different draw events when orientation is recorded.
 - `draw_order` supports multiple cards within the same position.
+- `draw_order` determines the sequence of cards within an individual ReadingPosition. This is separate from `position_order`, which determines the sequence of positions within a reading.
 - `deck_id` supports multi-deck readings by associating each card occurrence with a deck source.
-- Context is obtained through relationships rather than duplication.
+- Each card draw references a centralized Card record and Deck record rather than duplicating their metadata.
 
 ### Example
 
@@ -272,7 +275,7 @@ ReadingPosition 1 ---- N CardDraw
 
 and the inclusion of:
 
-```text
+```sql
 draw_order
 ```
 
@@ -306,7 +309,7 @@ Spread
 
 As a result, CardDraw intentionally does not store:
 
-```text
+```sql
 reading_title
 
 spread_name
@@ -326,7 +329,7 @@ This avoids redundancy and keeps contextual information in the entities where it
 
 Deck represents a tarot deck that may be used during a reading.
 
-```text
+```sql
 Deck(
     deck_id PK,
     deck_name
@@ -344,7 +347,7 @@ Deck(
 
 Associative relation resolving the many-to-many relationship between Reading and Deck.
 
-```text
+```sql
 ReadingDeck(
     reading_id PK/FK,
     deck_id PK/FK
@@ -356,6 +359,12 @@ ReadingDeck(
 - A reading may use one or more decks.
 - A deck may appear in zero or many readings.
 
+### Notes
+
+- ReadingDeck records which decks are associated with an entire reading.
+- CardDraw independently records the specific deck used for each individual card draw.
+- This distinction allows a reading to use multiple decks while preserving the source of each individual card occurrence.
+
 ### Example
 
 ```text
@@ -366,13 +375,11 @@ Decks Used:
 - Wild Unknown
 ```
 
-The ReadingDeck entity records each deck used within a specific reading.
-
 ---
 
 # Foreign Key References
 
-```text
+```sql
 Reading.spread_id
     → Spread.spread_id
 
@@ -399,8 +406,44 @@ ReadingDeck.reading_id
 
 ReadingDeck.deck_id
     → Deck.deck_id
-
 ```
+
+---
+
+# Data Integrity Constraints
+
+The PostgreSQL implementation uses primary keys, foreign keys, unique constraints, and check constraints to enforce data integrity at the database level.
+
+## Primary and Foreign Keys
+
+  - Every entity has a primary key, with the exception of ReadingDeck, which uses a composite primary key consisting of `reading_id` and `deck_id`.
+- Foreign keys enforce valid relationships between readings, spreads, positions, cards, and decks.
+- Deleting a reading cascades to its associated reading positions and reading-deck associations.
+- Deleting a spread cascades to its associated spread positions.
+- Deleting a referenced card or deck is restricted to prevent invalidating existing card-draw records.
+
+## Check Constraints
+
+The following restrictions are enforced:
+
+- Spread position order must be greater than zero.
+- Reading position order must be greater than zero.
+- Card draw order must be greater than zero.
+- Card numbers cannot be negative.
+- Arcana types are restricted to Major and Minor.
+- Suits are restricted to Wands, Cups, Swords, and Pentacles, or `NULL`.
+- Major Arcana cards must have a `NULL` suit.
+- Minor Arcana cards must have a non-`NULL` suit.
+- Card orientations are restricted to Upright and Reversed, or `NULL`.
+
+## Unique Constraints
+
+- Spread position ordering must be unique within each spread.
+- Reading position ordering must be unique within each reading.
+- Card draw ordering must be unique within each reading position.
+- Deck names must be unique.
+
+These constraints help prevent invalid or inconsistent records from being inserted into the relational database.
 
 ---
 
@@ -440,25 +483,27 @@ This separation allows the system to support:
 
 while avoiding unnecessary duplication of contextual information.
 
-## Future Enhancement Ideas
+By separating reusable templates from historical reading events, the model preserves their independence while allowing complete readings to be reconstructed through relational queries.
+
+## Additional Analytical Support and Future Enhancements
 
 ### Derived Card Categories
 
 The current model stores:
 
-```text
+```sql
 arcana_type
 suit
 card_number
 ```
 
-which are sufficient for the project's required operations.
+These attributes are sufficient for the project's required operations while avoiding unnecessary duplication of derived information.
 
-However, to support additional analytical reporting without introducing redundant storage, a derived card category view is implemented in PostgreSQL.
+To support additional analytical reporting, a derived card category view is implemented in PostgreSQL.
 
 Example derived categories:
 
-```text
+```sql
 Major
 Minor Numbered
 Court
@@ -466,7 +511,7 @@ Court
 
 Classification logic:
 
-```text
+```sql
 IF arcana_type = 'Major'
     THEN Major
 
@@ -477,16 +522,22 @@ ELSE
     Court
 ```
 
-The derived view supports analytical questions such as:
+The view allows card categories to be derived when queried rather than stored redundantly within the Card table.
 
-- How frequently do Major Arcana appear?
+Potential analytical extensions include:
+
+- How frequently do Major Arcana cards appear?
 - How frequently do Court Cards appear?
-- How frequently do Numbered Minor Arcana appear?
+- How frequently do Numbered Minor Arcana cards appear?
 
-Future versions may expand the classification system to support additional deck types such as Oracle decks.
+Future versions may expand the classification system to support additional deck types, such as Oracle decks.
 
 ### Multi-Deck Validation
+The current schema records deck usage at two levels:
 
-Future implementations may enforce that CardDraw.deck_id references a deck that is associated with the Reading through ReadingDeck.
- 
-This constraint is not enforced in the current model because it falls outside the scope of the project.
+- ReadingDeck identifies all decks associated with a reading.
+- CardDraw identifies the specific deck used for each individual card draw.
+
+However, the current implementation does not enforce that every `CardDraw.deck_id` must also appear in the corresponding reading's ReadingDeck associations.
+
+A future enhancement could introduce additional database-level validation to enforce this relationship. This was left outside the scope of the current project.
