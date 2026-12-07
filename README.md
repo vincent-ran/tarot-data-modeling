@@ -64,10 +64,10 @@ This approach reduces the need for relational joins but introduces deliberate da
 tarot-data-modeling/
 │
 ├── postgresql/
-│   ├── schema.sql
-│   ├── seed_data.sql
 │   ├── pg_queries.py
-│   └── queries.sql
+│   ├── queries.sql
+│   ├── schema.sql
+│   └── seed_data.sql
 │
 ├── mongodb/
 │   ├── mg_queries.py
